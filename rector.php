@@ -69,10 +69,14 @@ return RectorConfig::configure()
 		typeDeclarations: true,
 		typeDeclarationDocblocks: true,
 		privatization: true,
+		if: true,
 		phpunitCodeQuality: true,
+		phpunitNarrowAsserts: true,
+		phpunitMockToStub: true,
 		
 		// prefer own style
 		// naming: true,
+		// namedArgs: true,
 		// instanceOf: true,
 		// earlyReturn: true,
 		// rectorPreset: true,
