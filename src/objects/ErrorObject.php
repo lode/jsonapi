@@ -25,7 +25,10 @@ class ErrorObject extends AbstractObject implements HasLinksInterface, HasMetaIn
 	protected string $code;
 	protected string $title;
 	protected string $detail;
-	/** @var array{pointer?: string, parameter?: string, header?: string} */
+	/**
+	 * @var array{pointer?: string, parameter?: string, header?: string, ...<string, string>}
+	 * allowing custom keys to allow @-members
+	 */
 	protected array $source = [];
 	protected MetaObject $meta;
 	/** @var PHPStanTypeAlias_DefaultOptions_ErrorObject */
