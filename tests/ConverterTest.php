@@ -32,7 +32,7 @@ final class ConverterTest extends TestCase {
 		$object = new class {
 			public string $foo = 'bar';
 			public int $baz = 42;
-			private string $secret = 'value'; // @phpstan-ignore property.onlyWritten
+			private string $secret = 'value'; // @phpstan-ignore property.onlyWritten (testing that private properties aren't exported)
 			public function method(): void {}
 		};
 		

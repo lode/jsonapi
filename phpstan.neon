@@ -36,6 +36,7 @@ parameters:
 	checkBenevolentUnionTypes: true
 	checkMissingCallableSignature: true
 	reportAnyTypeWideningInVarTag: true
+	reportIgnoresWithoutComments: true
 	reportPossiblyNonexistentConstantArrayOffset: true
 	treatPhpDocTypesAsCertain: true
 	

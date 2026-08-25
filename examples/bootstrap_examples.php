@@ -71,7 +71,7 @@ class ExampleDataset {
 		
 		$user = new ExampleUser($id);
 		foreach ($record as $key => $value) {
-			$user->$key = $value; // @phpstan-ignore property.dynamicName
+			$user->$key = $value; // @phpstan-ignore property.dynamicName (responsibility of the example files)
 		}
 		
 		return $user;
