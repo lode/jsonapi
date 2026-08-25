@@ -78,7 +78,7 @@ class ExampleDataset {
 	}
 	
 	/**
-	 * @return array<array<string, string|int>>
+	 * @return array<int, array<string, string|int>>
 	 */
 	public static function findRecords(string $type): array {
 		return self::$records[$type];

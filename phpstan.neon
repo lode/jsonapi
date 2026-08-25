@@ -33,6 +33,7 @@ parameters:
 		PHPStanTypeAlias_DocumentArray: 'array<string, mixed>'
 		PHPStanTypeAlias_QueryParameters: 'array{fields?: array<array-key, string>, filter?: string|array<array-key, string>, include?: string, page?: array<array-key, string>, sort?: string, ...<string, string|array<array-key, string>>}'
 	
+	checkBenevolentUnionTypes: true
 	checkMissingCallableSignature: true
 	reportAnyTypeWideningInVarTag: true
 	reportPossiblyNonexistentConstantArrayOffset: true

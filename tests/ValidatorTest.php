@@ -184,6 +184,10 @@ final class ValidatorTest extends TestCase {
 		parent::assertSame($expectedOutput, Validator::checkHttpStatusCode($httpStatusCode));
 	}
 	
+	public function testCheckHttpStatusCode_RejectsNonNumericStrings(): void {
+		parent::assertFalse(Validator::checkHttpStatusCode('four-oh-four'));
+	}
+	
 	/**
 	 * @return \Iterator<(int | string), array{bool, (int | string)}>
 	 */

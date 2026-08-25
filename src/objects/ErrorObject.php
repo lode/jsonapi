@@ -116,7 +116,7 @@ class ErrorObject extends AbstractObject implements HasLinksInterface, HasMetaIn
 		$errorObject->setMetaObject($metaObject);
 		
 		if (Validator::checkHttpStatusCode($exception->getCode())) {
-			$errorObject->setHttpStatusCode($exception->getCode());
+			$errorObject->setHttpStatusCode((int) $exception->getCode());
 		}
 		
 		return $errorObject;
