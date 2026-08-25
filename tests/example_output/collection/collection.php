@@ -6,10 +6,11 @@ namespace alsvanzelf\jsonapiTests\example_output\collection;
 
 use alsvanzelf\jsonapi\CollectionDocument;
 use alsvanzelf\jsonapi\objects\ResourceObject;
+use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 use alsvanzelf\jsonapiTests\example_output\ExampleUser;
 
-class collection {
-	public static function createJsonapiDocument(): CollectionDocument {
+class collection implements ExampleOutputInterface {
+	public function createJsonapiDocument(): CollectionDocument {
 		$user1        = new ExampleUser(1);
 		$user1->name  = 'Ford Prefect';
 		$user1->heads = 1;

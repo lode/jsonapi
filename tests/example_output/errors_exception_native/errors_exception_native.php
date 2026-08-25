@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace alsvanzelf\jsonapiTests\example_output\errors_exception_native;
 
 use alsvanzelf\jsonapi\ErrorsDocument;
+use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 
-class errors_exception_native {
-	public static function createJsonapiDocument(): ErrorsDocument {
+class errors_exception_native implements ExampleOutputInterface {
+	public function createJsonapiDocument(): ErrorsDocument {
 		$exception = new \Exception('unknown user', 404);
 		$options = [
 			'includeExceptionTrace'    => false,

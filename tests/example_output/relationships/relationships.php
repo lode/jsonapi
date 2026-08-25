@@ -9,9 +9,10 @@ use alsvanzelf\jsonapi\ResourceDocument;
 use alsvanzelf\jsonapi\enums\RelationshipTypeEnum;
 use alsvanzelf\jsonapi\objects\RelationshipObject;
 use alsvanzelf\jsonapi\objects\ResourceObject;
+use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 
-class relationships {
-	public static function createJsonapiDocument(): ResourceDocument {
+class relationships implements ExampleOutputInterface {
+	public function createJsonapiDocument(): ResourceDocument {
 		$document = new ResourceDocument('user', 1);
 		
 		$ship1Resource = new ResourceObject('ship', 24);

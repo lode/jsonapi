@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace alsvanzelf\jsonapiTests;
 
 use alsvanzelf\jsonapi\interfaces\DocumentInterface;
+use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
@@ -17,9 +18,9 @@ final class ExampleOutputTest extends TestCase {
 	];
 	
 	#[DataProvider('dataProviderTestOutput')]
-	public function testOutput(object $generator, ?string $expectedJson, ?string $testName): void {
+	public function testOutput(ExampleOutputInterface $generator, ?string $expectedJson, ?string $testName): void {
 		/** @var DocumentInterface $document */
-		$document   = $generator::createJsonapiDocument(); // @phpstan-ignore staticMethod.notFound
+		$document   = $generator->createJsonapiDocument();
 		$actualJson = $document->toJson(self::$defaults);
 		
 		// adhere to editorconfig
@@ -37,7 +38,7 @@ final class ExampleOutputTest extends TestCase {
 	
 	/**
 	 * @return array<string, array{
-	 *         0: object,
+	 *         0: ExampleOutputInterface,
 	 *         1: ?string,
 	 *         2: string
 	 * }>
@@ -55,6 +56,7 @@ final class ExampleOutputTest extends TestCase {
 			
 			require $directory.'/'.$testName.'.php';
 			
+			/** @var ExampleOutputInterface $generator */
 			$generator    = new $className;
 			$expectedJson = null;
 			
