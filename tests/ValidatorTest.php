@@ -23,7 +23,6 @@ final class ValidatorTest extends TestCase {
 		$validator->claimUsedFields($fieldNames, $objectContainer);
 		
 		$fieldNames      = ['bar'];
-		$objectContainer = ObjectContainerEnum::Attributes;
 		$validator->claimUsedFields($fieldNames, $objectContainer);
 	}
 	
@@ -48,7 +47,6 @@ final class ValidatorTest extends TestCase {
 		$objectContainer = ObjectContainerEnum::Attributes;
 		$validator->claimUsedFields($fieldNames, $objectContainer);
 		
-		$objectContainer = ObjectContainerEnum::Attributes;
 		$validator->claimUsedFields($fieldNames, $objectContainer);
 	}
 	
@@ -98,7 +96,6 @@ final class ValidatorTest extends TestCase {
 		$validator->clearUsedFields($objectContainer);
 		
 		$fieldNames      = ['foo'];
-		$objectContainer = ObjectContainerEnum::Attributes;
 		$validator->claimUsedFields($fieldNames, $objectContainer);
 		
 		$fieldNames      = ['bar'];
@@ -108,7 +105,6 @@ final class ValidatorTest extends TestCase {
 		$this->expectException(DuplicateException::class);
 		
 		$fieldNames      = ['foo'];
-		$objectContainer = ObjectContainerEnum::Relationships;
 		$validator->claimUsedFields($fieldNames, $objectContainer);
 	}
 	

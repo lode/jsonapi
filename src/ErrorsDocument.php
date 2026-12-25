@@ -32,7 +32,7 @@ class ErrorsDocument extends Document {
 	public function __construct(?ErrorObject $errorObject=null) {
 		parent::__construct();
 		
-		if ($errorObject !== null) {
+		if ($errorObject instanceof ErrorObject) {
 			$this->addErrorObject($errorObject);
 		}
 	}
@@ -69,7 +69,7 @@ class ErrorsDocument extends Document {
 		
 		if ($options['includeExceptionPrevious']) {
 			$exception = $exception->getPrevious();
-			while ($exception !== null) {
+			while ($exception instanceof \Throwable) {
 				$this->addException($exception, $options);
 				$exception = $exception->getPrevious();
 			}
