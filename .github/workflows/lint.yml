@@ -26,7 +26,7 @@ jobs:
       - name: Setup Reviewdog
         uses: reviewdog/action-setup@d8a7baabd7f3e8544ee4dbde3ee41d0011c3a93f # 1.5.0
         with:
-          reviewdog_version: latest
+          reviewdog_version: v0.21.3
 
       - name: Collect changed files
         id: changed-files
