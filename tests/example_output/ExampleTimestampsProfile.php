@@ -9,6 +9,7 @@ use alsvanzelf\jsonapi\interfaces\ProfileInterface;
 use alsvanzelf\jsonapi\interfaces\ResourceInterface;
 
 class ExampleTimestampsProfile implements ProfileInterface {
+	#[\Override]
 	public function getOfficialLink(): string {
 		return 'https://jsonapi.org/recommendations/#authoring-profiles';
 	}
@@ -19,10 +20,10 @@ class ExampleTimestampsProfile implements ProfileInterface {
 		?\DateTimeInterface $updated=null,
 	): void {
 		$timestamps = [];
-		if ($created !== null) {
+		if ($created instanceof \DateTimeInterface) {
 			$timestamps['created'] = $created->format(\DateTime::ISO8601);
 		}
-		if ($updated !== null) {
+		if ($updated instanceof \DateTimeInterface) {
 			$timestamps['updated'] = $updated->format(\DateTime::ISO8601);
 		}
 		

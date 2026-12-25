@@ -118,10 +118,12 @@ class ExampleVersionExtension implements ExtensionInterface {
 	 * the required method
 	 */
 	
+	#[Override]
 	public function getOfficialLink(): string {
 		return 'https://jsonapi.org/format/1.1/#extension-rules';
 	}
 	
+	#[Override]
 	public function getNamespace(): string {
 		return 'version';
 	}
@@ -145,6 +147,7 @@ class ExampleTimestampsProfile implements ProfileInterface {
 	 * the required method
 	 */
 	
+	#[Override]
 	public function getOfficialLink(): string {
 		return 'https://jsonapi.org/recommendations/#authoring-profiles';
 	}

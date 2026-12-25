@@ -47,9 +47,7 @@ class ResourceObject extends ResourceIdentifierObject implements HasAttributesIn
 	 */
 	public static function fromArray(array $attributes, ?string $type=null, string|int|null $id=null, array $options=[]): static {
 		if (isset($attributes['id'])) {
-			if ($id === null) {
-				$id = $attributes['id'];
-			}
+			$id ??= $attributes['id'];
 			
 			unset($attributes['id']);
 		}
@@ -184,6 +182,7 @@ class ResourceObject extends ResourceIdentifierObject implements HasAttributesIn
 	 * HasAttributesInterface
 	 */
 	
+	#[\Override]
 	public function addAttribute(string $key, mixed $value, array $options=[]): void {
 		$this->add($key, $value, $options);
 	}
@@ -192,6 +191,7 @@ class ResourceObject extends ResourceIdentifierObject implements HasAttributesIn
 	 * ResourceInterface
 	 */
 	
+	#[\Override]
 	public function getResource(bool $identifierOnly=false): ResourceIdentifierObject|ResourceObject {
 		if ($identifierOnly) {
 			return ResourceIdentifierObject::fromResourceObject($this);
@@ -204,6 +204,7 @@ class ResourceObject extends ResourceIdentifierObject implements HasAttributesIn
 	 * ObjectInterface
 	 */
 	
+	#[\Override]
 	public function isEmpty(): bool {
 		if (parent::isEmpty() === false) {
 			return false;
@@ -221,6 +222,7 @@ class ResourceObject extends ResourceIdentifierObject implements HasAttributesIn
 		return true;
 	}
 	
+	#[\Override]
 	public function toArray(): array {
 		$array = parent::toArray();
 		
@@ -241,6 +243,7 @@ class ResourceObject extends ResourceIdentifierObject implements HasAttributesIn
 	 * RecursiveResourceContainerInterface
 	 */
 	
+	#[\Override]
 	public function getNestedContainedResourceObjects(): array {
 		if (isset($this->relationships) === false) {
 			return [];

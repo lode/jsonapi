@@ -61,18 +61,8 @@ return RectorConfig::configure()
 		phpunitNarrowAsserts: true,
 		phpunitMockToStub: true,
 		
-		// prefer own style
-		// naming: true,
-		// namedArgs: true,
-		// instanceOf: true,
-		// earlyReturn: true,
-		// rectorPreset: true,
-		
-		// not used
-		// carbon: true,
-		// doctrineCodeQuality: true,
-		// symfonyCodeQuality: true,
-		// symfonyConfigs: true,
+		// prefer own style: namedArgs, rectorPreset
+		// not used: carbon, doctrine*, symfony*, laravel*
 	)
 	
 	// vendor sets

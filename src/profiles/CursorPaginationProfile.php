@@ -338,6 +338,7 @@ class CursorPaginationProfile implements ProfileInterface {
 	 * ProfileInterface
 	 */
 	
+	#[\Override]
 	public function getOfficialLink(): string {
 		return 'https://jsonapi.org/profiles/ethanresnick/cursor-pagination/';
 	}

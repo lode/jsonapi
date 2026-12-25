@@ -10,6 +10,7 @@ use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 use alsvanzelf\jsonapiTests\example_output\ExampleUser;
 
 class resource_links implements ExampleOutputInterface {
+	#[\Override]
 	public function createJsonapiDocument(): ResourceDocument {
 		$user42        = new ExampleUser(42);
 		$user42->name  = 'Zaphod Beeblebrox';

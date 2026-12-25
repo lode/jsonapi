@@ -18,6 +18,7 @@ use PHPUnit\Framework\Attributes\Group;
 final class DocumentTest extends TestCase {
 	private Document $document;
 	
+	#[\Override]
 	protected function setUp(): void {
 		/**
 		 * extending Document to make it non-abstract to test against it

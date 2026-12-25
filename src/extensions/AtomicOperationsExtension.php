@@ -18,10 +18,12 @@ class AtomicOperationsExtension implements ExtensionInterface {
 	 * ExtensionInterface
 	 */
 	
+	#[\Override]
 	public function getOfficialLink(): string {
 		return 'https://jsonapi.org/ext/atomic/';
 	}
 	
+	#[\Override]
 	public function getNamespace(): string {
 		return 'atomic';
 	}

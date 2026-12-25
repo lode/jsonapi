@@ -76,6 +76,7 @@ class AttributesObject extends AbstractObject {
 	 * ObjectInterface
 	 */
 	
+	#[\Override]
 	public function isEmpty(): bool {
 		if ($this->attributes !== []) {
 			return false;
@@ -90,6 +91,7 @@ class AttributesObject extends AbstractObject {
 		return true;
 	}
 	
+	#[\Override]
 	public function toArray(): array {
 		$array = [];
 		

@@ -135,6 +135,7 @@ class ResourceDocument extends DataDocument implements HasAttributesInterface, R
 	 * 
 	 * @param array<string, mixed> $meta
 	 */
+	#[\Override]
 	public function addLink(string $key, ?string $href, array $meta=[], DocumentLevelEnum $level=DocumentLevelEnum::Root): void {
 		if ($this->resource instanceof ResourceObject === false) {
 			throw new Exception('the resource is an identifier-only object');
@@ -152,6 +153,7 @@ class ResourceDocument extends DataDocument implements HasAttributesInterface, R
 	 * 
 	 * @param array<string, mixed> $meta
 	 */
+	#[\Override]
 	public function setSelfLink(string $href, array $meta=[], DocumentLevelEnum $level=DocumentLevelEnum::Resource): void {
 		if ($this->resource instanceof ResourceObject === false) {
 			throw new Exception('the resource is an identifier-only object');
@@ -164,6 +166,7 @@ class ResourceDocument extends DataDocument implements HasAttributesInterface, R
 		};
 	}
 	
+	#[\Override]
 	public function addMeta(string $key, mixed $value, DocumentLevelEnum $level=DocumentLevelEnum::Root): void {
 		match ($level) {
 			DocumentLevelEnum::Resource => $this->resource->addMeta($key, $value),
@@ -284,6 +287,7 @@ class ResourceDocument extends DataDocument implements HasAttributesInterface, R
 	 * DocumentInterface
 	 */
 	
+	#[\Override]
 	public function toArray(): array {
 		$array = parent::toArray();
 		
@@ -299,6 +303,7 @@ class ResourceDocument extends DataDocument implements HasAttributesInterface, R
 	 * HasAttributesInterface
 	 */
 	
+	#[\Override]
 	public function addAttribute(string $key, mixed $value, array $options=[]): void {
 		$this->add($key, $value, $options);
 	}
@@ -307,6 +312,7 @@ class ResourceDocument extends DataDocument implements HasAttributesInterface, R
 	 * ResourceInterface
 	 */
 	
+	#[\Override]
 	public function getResource(bool $identifierOnly=false): ResourceIdentifierObject|ResourceObject {
 		return $this->resource->getResource($identifierOnly);
 	}

@@ -9,6 +9,7 @@ use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 use alsvanzelf\jsonapiTests\example_output\ExampleUser;
 
 class resource_human_api implements ExampleOutputInterface {
+	#[\Override]
 	public function createJsonapiDocument(): ResourceDocument {
 		$user1        = new ExampleUser(1);
 		$user1->name  = 'Ford Prefect';

@@ -314,7 +314,6 @@ final class RelationshipObjectTest extends TestCase {
 	 * @param array<string, mixed> $array
 	 */
 	private function validateToOneRelationshipArray(array $array): void {
-		parent::assertNotEmpty($array);
 		parent::assertArrayHasKey('data', $array);
 		parent::assertArrayHasKey('type', $array['data']);
 		parent::assertArrayHasKey('id', $array['data']);
@@ -326,7 +325,6 @@ final class RelationshipObjectTest extends TestCase {
 	 * @param array<string, mixed> $array
 	 */
 	private function validateToManyRelationshipArray(array $array): void {
-		parent::assertNotEmpty($array);
 		parent::assertArrayHasKey('data', $array);
 		parent::assertCount(1, $array['data']);
 		parent::assertArrayHasKey(0, $array['data']);

@@ -191,6 +191,7 @@ class ErrorObject extends AbstractObject implements HasLinksInterface, HasMetaIn
 		$this->addSource('header', $headerName);
 	}
 	
+	#[\Override]
 	public function addMeta(string $key, mixed $value): void {
 		if (isset($this->meta) === false) {
 			$this->setMetaObject(new MetaObject());
@@ -253,6 +254,7 @@ class ErrorObject extends AbstractObject implements HasLinksInterface, HasMetaIn
 	 * ObjectInterface
 	 */
 	
+	#[\Override]
 	public function isEmpty(): bool {
 		if (isset($this->id)) {
 			return false;
@@ -288,6 +290,7 @@ class ErrorObject extends AbstractObject implements HasLinksInterface, HasMetaIn
 		return true;
 	}
 	
+	#[\Override]
 	public function toArray(): array {
 		$array = [];
 		

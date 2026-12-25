@@ -6,12 +6,11 @@ parameters:
 	level: max
 
 	ignoreErrors:
-		# allow internal methods in examples and tests
+		# allow internal methods in examples
 		-
 			identifier: method.internal
 			paths:
 				- examples/*
-				- tests/*
 		
 		-
 			identifier: staticMethod.internalClass

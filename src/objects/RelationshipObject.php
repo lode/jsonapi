@@ -61,7 +61,7 @@ class RelationshipObject extends AbstractObject implements PaginableInterface, R
 		elseif ($relation instanceof CollectionDocument) {
 			$relationshipObject = static::fromCollectionDocument($relation, $links, $meta);
 		}
-		elseif ($relation === null) {
+		else {
 			$relationshipObject = new RelationshipObject(RelationshipTypeEnum::ToOne);
 		}
 		
@@ -133,6 +133,7 @@ class RelationshipObject extends AbstractObject implements PaginableInterface, R
 	/**
 	 * @throws InputException if used on a to-one relationship
 	 */
+	#[\Override]
 	public function setPaginationLinks(
 		?string $previousHref=null,
 		?string $nextHref=null,
@@ -157,6 +158,7 @@ class RelationshipObject extends AbstractObject implements PaginableInterface, R
 		}
 	}
 	
+	#[\Override]
 	public function addMeta(string $key, mixed $value): void {
 		if (isset($this->meta) === false) {
 			$this->setMetaObject(new MetaObject());
@@ -232,6 +234,7 @@ class RelationshipObject extends AbstractObject implements PaginableInterface, R
 	 * ObjectInterface
 	 */
 	
+	#[\Override]
 	public function isEmpty(): bool {
 		$resourceIsNotEmpty = match ($this->type) {
 			RelationshipTypeEnum::ToOne  => isset($this->resource),
@@ -257,6 +260,7 @@ class RelationshipObject extends AbstractObject implements PaginableInterface, R
 		return true;
 	}
 	
+	#[\Override]
 	public function toArray(): array {
 		$array = [];
 		
@@ -298,6 +302,7 @@ class RelationshipObject extends AbstractObject implements PaginableInterface, R
 	 * RecursiveResourceContainerInterface
 	 */
 	
+	#[\Override]
 	public function getNestedContainedResourceObjects(): array {
 		if ($this->isEmpty()) {
 			return [];

@@ -7,8 +7,8 @@ parameters:
 		- examples/
 	
 	phpVersion:
-		min: 80200
-		max: 80500
+		min: 80300
+		max: 80600
 	
 	typeAliases:
 		PHPStanTypeAlias_Options_CollectionDocument: 'array{includeContainedResources?: bool}'
@@ -35,6 +35,13 @@ parameters:
 	
 	checkBenevolentUnionTypes: true
 	checkMissingCallableSignature: true
+	checkMissingOverrideConstantAttribute: true
+	checkMissingOverrideMethodAttribute: true
+	checkMissingOverridePropertyAttribute: true
+	checkTooWideParameterOutInProtectedAndPublicMethods: true
+	checkTooWideReturnTypesInProtectedAndPublicMethods: true
+	checkTooWideThrowTypesInProtectedAndPublicMethods: true
+	reportAlwaysTrueInLastCondition: true
 	reportAnyTypeWideningInVarTag: true
 	reportIgnoresWithoutComments: true
 	reportPossiblyNonexistentConstantArrayOffset: true

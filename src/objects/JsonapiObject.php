@@ -20,7 +20,7 @@ class JsonapiObject extends AbstractObject implements HasMetaInterface {
 	protected MetaObject $meta;
 	
 	public function __construct(?JsonapiVersionEnum $version=JsonapiVersionEnum::Latest) {
-		if ($version !== null) {
+		if ($version instanceof JsonapiVersionEnum) {
 			$this->setVersion($version);
 		}
 	}
@@ -29,6 +29,7 @@ class JsonapiObject extends AbstractObject implements HasMetaInterface {
 	 * human api
 	 */
 	
+	#[\Override]
 	public function addMeta(string $key, mixed $value): void {
 		if (isset($this->meta) === false) {
 			$this->setMetaObject(new MetaObject());
@@ -61,6 +62,7 @@ class JsonapiObject extends AbstractObject implements HasMetaInterface {
 	 * ObjectInterface
 	 */
 	
+	#[\Override]
 	public function isEmpty(): bool {
 		if (isset($this->version)) {
 			return false;
@@ -84,6 +86,7 @@ class JsonapiObject extends AbstractObject implements HasMetaInterface {
 		return true;
 	}
 	
+	#[\Override]
 	public function toArray(): array {
 		$array = [];
 		

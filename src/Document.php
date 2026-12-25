@@ -95,6 +95,7 @@ abstract class Document implements DocumentInterface, \JsonSerializable, HasLink
 	 * 
 	 * @throws InputException if the $level is not DocumentLevelEnum::Root
 	 */
+	#[\Override]
 	public function addLink(string $key, ?string $href, array $meta=[], DocumentLevelEnum $level=DocumentLevelEnum::Root): void {
 		match ($level) {
 			DocumentLevelEnum::Root     => $this->linkManagerAddLink($key, $href, $meta),
@@ -140,6 +141,7 @@ abstract class Document implements DocumentInterface, \JsonSerializable, HasLink
 	/**
 	 * @throws InputException if the $level is DocumentLevelEnum::Resource
 	 */
+	#[\Override]
 	public function addMeta(string $key, mixed $value, DocumentLevelEnum $level=DocumentLevelEnum::Root): void {
 		switch ($level) {
 			case DocumentLevelEnum::Root:
@@ -232,6 +234,7 @@ abstract class Document implements DocumentInterface, \JsonSerializable, HasLink
 	 * DocumentInterface
 	 */
 	
+	#[\Override]
 	public function toArray(): array {
 		$array = [];
 		
@@ -259,6 +262,7 @@ abstract class Document implements DocumentInterface, \JsonSerializable, HasLink
 	 * @throws \JsonException if encoding fails
 	 * @throws Exception if encoding fails and $options['encodeOptions'] doesn't include JSON_THROW_ON_ERROR
 	 */
+	#[\Override]
 	public function toJson(array $options=[]): string {
 		$options = [...self::$documentDefaults, ...$options];
 		
@@ -282,6 +286,7 @@ abstract class Document implements DocumentInterface, \JsonSerializable, HasLink
 		return $json;
 	}
 	
+	#[\Override]
 	public function sendResponse(array $options=[]): void {
 		$options = [...self::$documentDefaults, ...$options];
 		
@@ -307,6 +312,7 @@ abstract class Document implements DocumentInterface, \JsonSerializable, HasLink
 	/**
 	 * @return array<string, mixed>
 	 */
+	#[\Override]
 	public function jsonSerialize(): array {
 		return $this->toArray();
 	}

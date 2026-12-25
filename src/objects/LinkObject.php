@@ -47,6 +47,7 @@ class LinkObject extends AbstractObject implements HasMetaInterface {
 		}
 	}
 	
+	#[\Override]
 	public function addMeta(string $key, mixed $value): void {
 		if (isset($this->meta) === false) {
 			$this->setMetaObject(new MetaObject());
@@ -97,6 +98,7 @@ class LinkObject extends AbstractObject implements HasMetaInterface {
 	 * ObjectInterface
 	 */
 	
+	#[\Override]
 	public function isEmpty(): bool {
 		if (isset($this->href)) {
 			return false;
@@ -129,6 +131,7 @@ class LinkObject extends AbstractObject implements HasMetaInterface {
 		return true;
 	}
 	
+	#[\Override]
 	public function toArray(): array {
 		$array = [];
 		

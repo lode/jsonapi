@@ -10,6 +10,7 @@ use alsvanzelf\jsonapi\profiles\CursorPaginationProfile;
 use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 
 class cursor_pagination_profile implements ExampleOutputInterface {
+	#[\Override]
 	public function createJsonapiDocument(): CollectionDocument {
 		$profile = new CursorPaginationProfile();
 		
