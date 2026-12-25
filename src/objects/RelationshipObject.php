@@ -311,7 +311,7 @@ class RelationshipObject extends AbstractObject implements PaginableInterface, R
 		$resourceObjects = [];
 		
 		foreach ($resources as $resource) {
-			// @phpstan-ignore instanceof.alwaysTrue, identical.alwaysFalse (we _can_ have both ResourceObject and ResourceIdentifierObject here)
+			// @phpstan-ignore instanceof.alwaysTrue (we _can_ have both ResourceObject ...), identical.alwaysFalse (... and ResourceIdentifierObject here)
 			if ($resource->getResource() instanceof ResourceObject === false) {
 				continue;
 			}

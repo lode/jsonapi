@@ -6,9 +6,10 @@ namespace alsvanzelf\jsonapiTests\example_output\errors_all_options;
 
 use alsvanzelf\jsonapi\ErrorsDocument;
 use alsvanzelf\jsonapi\objects\ErrorObject;
+use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 
-class errors_all_options {
-	public static function createJsonapiDocument(): ErrorsDocument {
+class errors_all_options implements ExampleOutputInterface {
+	public function createJsonapiDocument(): ErrorsDocument {
 		$errorHumanApi = new ErrorObject('Invalid input', 'Too much options', 'Please, choose a bit less. Consult your ...', 'https://www.example.com/explanation.html', 'https://www.example.com/documentation.html');
 		
 		$errorSpecApi = new ErrorObject();

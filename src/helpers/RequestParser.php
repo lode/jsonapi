@@ -6,6 +6,7 @@ namespace alsvanzelf\jsonapi\helpers;
 
 use alsvanzelf\jsonapi\enums\ContentTypeEnum;
 use alsvanzelf\jsonapi\enums\SortOrderEnum;
+use alsvanzelf\jsonapi\exceptions\Exception;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
@@ -162,11 +163,14 @@ class RequestParser {
 	 * @return string[]
 	 */
 	public function getSparseFieldset(string $type): array {
-		if ($this->getQueryParameter('fields')[$type] === '') {
+		$sparseFieldSet = $this->getQueryParameter('fields')[$type]
+			?? throw new Exception('sparse fieldset not set, use hasSparseFieldset() first');
+		
+		if ($sparseFieldSet === '') {
 			return [];
 		}
 		
-		return explode(',', $this->getQueryParameter('fields')[$type]);
+		return explode(',', $sparseFieldSet);
 	}
 	
 	public function hasSortFields(): bool {
@@ -247,7 +251,8 @@ class RequestParser {
 	}
 	
 	public function getLocalId(): string {
-		return $this->document['data']['lid']; // @phpstan-ignore return.type (implementation returns mixed)
+		return $this->document['data']['lid'] // @phpstan-ignore return.type (implementation returns mixed)
+			?? throw new Exception('local id not set, use hasLocalId() first');
 	}
 	
 	public function hasAttribute(string $attributeName): bool {
@@ -262,7 +267,8 @@ class RequestParser {
 	}
 	
 	public function getAttribute(string $attributeName): mixed {
-		return $this->document['data']['attributes'][$attributeName];
+		return $this->document['data']['attributes'][$attributeName]
+			?? throw new Exception('attribute not set, use hasAttribute() first');
 	}
 	
 	public function hasRelationship(string $relationshipName): bool {
@@ -282,7 +288,8 @@ class RequestParser {
 	 * @return ?array<string, mixed>
 	 */
 	public function getRelationship(string $relationshipName): ?array {
-		return $this->document['data']['relationships'][$relationshipName]; // @phpstan-ignore return.type (implementation returns mixed)
+		return $this->document['data']['relationships'][$relationshipName] // @phpstan-ignore return.type (implementation returns mixed)
+			?? throw new Exception('relationship not set, use hasRelationship() first');
 	}
 	
 	public function hasMeta(string $metaKey): bool {
@@ -297,7 +304,8 @@ class RequestParser {
 	}
 	
 	public function getMeta(string $metaKey): mixed {
-		return $this->document['meta'][$metaKey];
+		return $this->document['meta'][$metaKey]
+			?? throw new Exception('meta not set, use hasMeta() first');
 	}
 	
 	/**

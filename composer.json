@@ -40,6 +40,11 @@
 	"config": {
 		"allow-plugins": {
 			"phpstan/extension-installer": true
+		},
+		"policy": {
+			"cooldown": {
+				"period": "3 days"
+			}
 		}
 	}
 }

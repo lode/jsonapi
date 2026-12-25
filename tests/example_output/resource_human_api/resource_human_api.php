@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace alsvanzelf\jsonapiTests\example_output\resource_human_api;
 
 use alsvanzelf\jsonapi\ResourceDocument;
+use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 use alsvanzelf\jsonapiTests\example_output\ExampleUser;
 
-class resource_human_api {
-	public static function createJsonapiDocument(): ResourceDocument {
+class resource_human_api implements ExampleOutputInterface {
+	public function createJsonapiDocument(): ResourceDocument {
 		$user1        = new ExampleUser(1);
 		$user1->name  = 'Ford Prefect';
 		$user1->heads = 1;
