@@ -5,6 +5,10 @@ on:
     paths:
       - "**.php"
 
+permissions:
+  contents: read
+  pull-requests: read
+
 jobs:
   lint:
     runs-on: ubuntu-latest
