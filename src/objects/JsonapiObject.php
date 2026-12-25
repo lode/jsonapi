@@ -20,7 +20,7 @@ class JsonapiObject extends AbstractObject implements HasMetaInterface {
 	protected MetaObject $meta;
 	
 	public function __construct(?JsonapiVersionEnum $version=JsonapiVersionEnum::Latest) {
-		if ($version !== null) {
+		if ($version instanceof JsonapiVersionEnum) {
 			$this->setVersion($version);
 		}
 	}

@@ -19,10 +19,10 @@ class ExampleTimestampsProfile implements ProfileInterface {
 		?\DateTimeInterface $updated=null,
 	): void {
 		$timestamps = [];
-		if ($created !== null) {
+		if ($created instanceof \DateTimeInterface) {
 			$timestamps['created'] = $created->format(\DateTime::ISO8601);
 		}
-		if ($updated !== null) {
+		if ($updated instanceof \DateTimeInterface) {
 			$timestamps['updated'] = $updated->format(\DateTime::ISO8601);
 		}
 		

@@ -47,9 +47,7 @@ class ResourceObject extends ResourceIdentifierObject implements HasAttributesIn
 	 */
 	public static function fromArray(array $attributes, ?string $type=null, string|int|null $id=null, array $options=[]): static {
 		if (isset($attributes['id'])) {
-			if ($id === null) {
-				$id = $attributes['id'];
-			}
+			$id ??= $attributes['id'];
 			
 			unset($attributes['id']);
 		}
