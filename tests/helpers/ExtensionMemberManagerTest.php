@@ -14,6 +14,7 @@ use PHPUnit\Framework\TestCase;
 final class ExtensionMemberManagerTest extends TestCase {
 	private static object $helper;
 	
+	#[\Override]
 	public static function setUpBeforeClass(): void {
 		// using ExtensionMemberManager to make it non-trait to test against it
 		self::$helper = new class {

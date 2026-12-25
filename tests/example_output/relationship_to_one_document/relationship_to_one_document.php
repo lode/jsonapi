@@ -9,6 +9,7 @@ use alsvanzelf\jsonapi\enums\DocumentLevelEnum;
 use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 
 class relationship_to_one_document implements ExampleOutputInterface {
+	#[\Override]
 	public function createJsonapiDocument(): ResourceDocument {
 		$document = new ResourceDocument('author', 12);
 		

@@ -9,6 +9,7 @@ use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 use alsvanzelf\jsonapiTests\example_output\ExampleTimestampsProfile;
 
 class profile implements ExampleOutputInterface {
+	#[\Override]
 	public function createJsonapiDocument(): ResourceDocument {
 		$profile = new ExampleTimestampsProfile();
 		

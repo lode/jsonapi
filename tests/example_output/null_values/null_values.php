@@ -11,6 +11,7 @@ use alsvanzelf\jsonapi\objects\RelationshipObject;
 use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 
 class null_values implements ExampleOutputInterface {
+	#[\Override]
 	public function createJsonapiDocument(): ResourceDocument {
 		$document = new ResourceDocument('user', 42);
 		

@@ -9,6 +9,7 @@ use alsvanzelf\jsonapi\objects\ResourceObject;
 use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 
 class collection_canonical implements ExampleOutputInterface {
+	#[\Override]
 	public function createJsonapiDocument(): CollectionDocument {
 		$articleRecords = [
 			1 => [

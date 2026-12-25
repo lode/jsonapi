@@ -9,6 +9,7 @@ use alsvanzelf\jsonapi\objects\ErrorObject;
 use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 
 class errors_all_options implements ExampleOutputInterface {
+	#[\Override]
 	public function createJsonapiDocument(): ErrorsDocument {
 		$errorHumanApi = new ErrorObject('Invalid input', 'Too much options', 'Please, choose a bit less. Consult your ...', 'https://www.example.com/explanation.html', 'https://www.example.com/documentation.html');
 		

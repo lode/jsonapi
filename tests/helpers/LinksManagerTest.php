@@ -11,6 +11,7 @@ use PHPUnit\Framework\TestCase;
 final class LinksManagerTest extends TestCase {
 	private object $linksManager;
 	
+	#[\Override]
 	protected function setUp(): void {
 		// using LinksManager to make it non-trait to test against it
 		$this->linksManager = new class {

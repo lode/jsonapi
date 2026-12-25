@@ -13,6 +13,7 @@ use alsvanzelf\jsonapi\objects\MetaObject;
 use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 
 class at_members_in_errors implements ExampleOutputInterface {
+	#[\Override]
 	public function createJsonapiDocument(): ErrorsDocument {
 		/**
 		 * root

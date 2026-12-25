@@ -11,6 +11,7 @@ use PHPUnit\Framework\TestCase;
 final class AtMemberManagerTest extends TestCase {
 	private static object $helper;
 	
+	#[\Override]
 	public static function setUpBeforeClass(): void {
 		// using AtMemberManager to make it non-trait to test against it
 		self::$helper = new class {

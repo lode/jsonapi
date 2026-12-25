@@ -10,6 +10,7 @@ use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 use alsvanzelf\jsonapiTests\example_output\ExampleUser;
 
 class collection implements ExampleOutputInterface {
+	#[\Override]
 	public function createJsonapiDocument(): CollectionDocument {
 		$user1        = new ExampleUser(1);
 		$user1->name  = 'Ford Prefect';

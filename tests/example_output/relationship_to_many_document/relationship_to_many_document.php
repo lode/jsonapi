@@ -8,6 +8,7 @@ use alsvanzelf\jsonapi\CollectionDocument;
 use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 
 class relationship_to_many_document implements ExampleOutputInterface {
+	#[\Override]
 	public function createJsonapiDocument(): CollectionDocument {
 		$document = new CollectionDocument();
 		$document->add('tags', 2);

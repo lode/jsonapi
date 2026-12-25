@@ -8,6 +8,7 @@ use alsvanzelf\jsonapi\ErrorsDocument;
 use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 
 class errors_exception_native implements ExampleOutputInterface {
+	#[\Override]
 	public function createJsonapiDocument(): ErrorsDocument {
 		$exception = new \Exception('unknown user', 404);
 		$options = [

@@ -9,6 +9,7 @@ use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 use alsvanzelf\jsonapiTests\example_output\ExampleVersionExtension;
 
 class extension implements ExampleOutputInterface {
+	#[\Override]
 	public function createJsonapiDocument(): ResourceDocument {
 		$extension = new ExampleVersionExtension();
 		

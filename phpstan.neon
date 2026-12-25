@@ -35,6 +35,13 @@ parameters:
 	
 	checkBenevolentUnionTypes: true
 	checkMissingCallableSignature: true
+	checkMissingOverrideConstantAttribute: true
+	checkMissingOverrideMethodAttribute: true
+	checkMissingOverridePropertyAttribute: true
+	checkTooWideParameterOutInProtectedAndPublicMethods: true
+	checkTooWideReturnTypesInProtectedAndPublicMethods: true
+	checkTooWideThrowTypesInProtectedAndPublicMethods: true
+	reportAlwaysTrueInLastCondition: true
 	reportAnyTypeWideningInVarTag: true
 	reportIgnoresWithoutComments: true
 	reportPossiblyNonexistentConstantArrayOffset: true

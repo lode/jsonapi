@@ -11,6 +11,7 @@ use PHPUnit\Framework\TestCase;
 final class HttpStatusCodeManagerTest extends TestCase {
 	private static object $helper;
 	
+	#[\Override]
 	public static function setUpBeforeClass(): void {
 		// using HttpStatusCodeManager to make it non-trait to test against it
 		self::$helper = new class {

@@ -72,6 +72,7 @@ class RelationshipsObject extends AbstractObject implements RecursiveResourceCon
 	 * ObjectInterface
 	 */
 	
+	#[\Override]
 	public function isEmpty(): bool {
 		if ($this->relationships !== []) {
 			return false;
@@ -86,6 +87,7 @@ class RelationshipsObject extends AbstractObject implements RecursiveResourceCon
 		return true;
 	}
 	
+	#[\Override]
 	public function toArray(): array {
 		$array = [];
 		
@@ -107,6 +109,7 @@ class RelationshipsObject extends AbstractObject implements RecursiveResourceCon
 	 * RecursiveResourceContainerInterface
 	 */
 	
+	#[\Override]
 	public function getNestedContainedResourceObjects(): array {
 		$resourceObjects = [];
 		
