@@ -71,14 +71,14 @@ class ExampleDataset {
 		
 		$user = new ExampleUser($id);
 		foreach ($record as $key => $value) {
-			$user->$key = $value; // @phpstan-ignore property.dynamicName
+			$user->$key = $value; // @phpstan-ignore property.dynamicName (responsibility of the example files)
 		}
 		
 		return $user;
 	}
 	
 	/**
-	 * @return array<array<string, string|int>>
+	 * @return array<int, array<string, string|int>>
 	 */
 	public static function findRecords(string $type): array {
 		return self::$records[$type];
@@ -159,10 +159,10 @@ class ExampleTimestampsProfile implements ProfileInterface {
 		?\DateTimeInterface $updated=null,
 	): void {
 		$timestamps = [];
-		if ($created !== null) {
+		if ($created instanceof \DateTimeInterface) {
 			$timestamps['created'] = $created->format(\DateTime::ISO8601);
 		}
-		if ($updated !== null) {
+		if ($updated instanceof \DateTimeInterface) {
 			$timestamps['updated'] = $updated->format(\DateTime::ISO8601);
 		}
 		

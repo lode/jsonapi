@@ -15,9 +15,10 @@ use alsvanzelf\jsonapi\objects\RelationshipObject;
 use alsvanzelf\jsonapi\objects\RelationshipsObject;
 use alsvanzelf\jsonapi\objects\ResourceIdentifierObject;
 use alsvanzelf\jsonapi\objects\ResourceObject;
+use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 
-class at_members_everywhere {
-	public static function createJsonapiDocument(): ResourceDocument {
+class at_members_everywhere implements ExampleOutputInterface {
+	public function createJsonapiDocument(): ResourceDocument {
 		/**
 		 * root
 		 */

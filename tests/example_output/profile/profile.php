@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace alsvanzelf\jsonapiTests\example_output\profile;
 
 use alsvanzelf\jsonapi\ResourceDocument;
+use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 use alsvanzelf\jsonapiTests\example_output\ExampleTimestampsProfile;
 
-class profile {
-	public static function createJsonapiDocument(): ResourceDocument {
+class profile implements ExampleOutputInterface {
+	public function createJsonapiDocument(): ResourceDocument {
 		$profile = new ExampleTimestampsProfile();
 		
 		$document = new ResourceDocument('user', 42);

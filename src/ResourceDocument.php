@@ -59,8 +59,15 @@ class ResourceDocument extends DataDocument implements HasAttributesInterface, R
 		string|int|null $id=null,
 		array $options=[],
 	): static {
+		$optionsResourceObject = $options;
+		unset($optionsResourceObject['includeContainedResources']);
+		$resourceObject = ResourceObject::fromArray($attributes, $type, $id, $optionsResourceObject);
+		
+		$optionsPrimaryResource = $options;
+		unset($optionsPrimaryResource['enforceTypeFieldNamespace']);
+
 		$resourceDocument = new static();
-		$resourceDocument->setPrimaryResource(ResourceObject::fromArray($attributes, $type, $id, $options), $options);
+		$resourceDocument->setPrimaryResource($resourceObject, $optionsPrimaryResource);
 		
 		return $resourceDocument;
 	}

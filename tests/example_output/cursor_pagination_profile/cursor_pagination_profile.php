@@ -7,9 +7,10 @@ namespace alsvanzelf\jsonapiTests\example_output\cursor_pagination_profile;
 use alsvanzelf\jsonapi\CollectionDocument;
 use alsvanzelf\jsonapi\objects\ResourceObject;
 use alsvanzelf\jsonapi\profiles\CursorPaginationProfile;
+use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 
-class cursor_pagination_profile {
-	public static function createJsonapiDocument(): CollectionDocument {
+class cursor_pagination_profile implements ExampleOutputInterface {
+	public function createJsonapiDocument(): CollectionDocument {
 		$profile = new CursorPaginationProfile();
 		
 		$user1  = new ResourceObject('user', 1);

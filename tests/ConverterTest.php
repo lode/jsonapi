@@ -32,8 +32,10 @@ final class ConverterTest extends TestCase {
 		$object = new class {
 			public string $foo = 'bar';
 			public int $baz = 42;
-			private string $secret = 'value'; // @phpstan-ignore property.onlyWritten
-			public function method(): void {}
+			private string $secret = 'value';
+			public function method(): string {
+				return $this->secret;
+			}
 		};
 		
 		$array = Converter::objectToArray($object);

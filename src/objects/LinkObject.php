@@ -168,6 +168,8 @@ class LinkObject extends AbstractObject implements HasMetaInterface {
 	 * @return string|string[]
 	 */
 	private function getHrefLanguages(): string|array {
-		return (count($this->hreflang) === 1) ? $this->hreflang[0] : $this->hreflang;
+		return (count($this->hreflang) === 1)
+			? $this->hreflang[array_key_first($this->hreflang)]
+			: $this->hreflang;
 	}
 }
