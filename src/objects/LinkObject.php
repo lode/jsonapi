@@ -169,7 +169,7 @@ class LinkObject extends AbstractObject implements HasMetaInterface {
 	 */
 	private function getHrefLanguages(): string|array {
 		return (count($this->hreflang) === 1)
-			? $this->hreflang[array_key_first($this->hreflang)] // @phpstan-ignore offsetAccess.notFound (waiting for array_first())
+			? $this->hreflang[array_key_first($this->hreflang)]
 			: $this->hreflang;
 	}
 }
