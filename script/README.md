@@ -25,8 +25,8 @@ This will updates composer packages.
 
 ## Lint / fix / test
 
-- `./script/lint`: run all linters (see `--help` to run for specific types)
-- `./script/fix`: auto fix from linters (see `--help` to run for specific types)
+- `./script/lint`: run all linters
+- `./script/fix`: auto fix from linters
 - `./script/test`: run all tests
 
 

@@ -229,7 +229,12 @@ final class RequestParserTest extends TestCase {
 		]);
 		
 		$this->expectException(\JsonException::class);
-		$this->expectExceptionMessageIs_('Maximum stack depth exceeded near location 1:3579');
+		if (PHP_VERSION_ID < 80600) {
+			$this->expectExceptionMessageIs_('Maximum stack depth exceeded');
+		}
+		else {
+			$this->expectExceptionMessageIs_('Maximum stack depth exceeded near location 1:3579');
+		}
 		$this->expectExceptionCode(JSON_ERROR_DEPTH);
 		
 		RequestParser::fromPsrRequest($request);
