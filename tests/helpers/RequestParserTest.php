@@ -327,6 +327,16 @@ final class RequestParserTest extends TestCase {
 		parent::assertSame([], $requestParser->getSparseFieldset('foo'));
 	}
 	
+	public function testGetSparseFieldset_UnknownSparseFieldset(): void {
+		$queryParameters = ['fields' => ['foo' => 'bar']];
+		$requestParser = new RequestParser(queryParameters: $queryParameters);
+		
+		$this->expectException(\Exception::class);
+		$this->expectExceptionMessageIs_('sparse fieldset not set, use hasSparseFieldset() first');
+		
+		$requestParser->getSparseFieldset('baz');
+	}
+	
 	public function testHasSortFields(): void {
 		$requestParser = new RequestParser();
 		parent::assertFalse($requestParser->hasSortFields());
@@ -424,6 +434,20 @@ final class RequestParserTest extends TestCase {
 		parent::assertSame('foo', $requestParser->getLocalId());
 	}
 	
+	public function testHasLocalId_UnknownLocalId(): void {
+		$document = [
+			'data' => [
+				'id' => 'foo',
+			],
+		];
+		$requestParser = new RequestParser(document: $document);
+		
+		$this->expectException(\Exception::class);
+		$this->expectExceptionMessageIs_('local id not set, use hasLocalId() first');
+		
+		$requestParser->getLocalId();
+	}
+	
 	public function testHasAttribute(): void {
 		$requestParser = new RequestParser();
 		parent::assertFalse($requestParser->hasAttribute('foo'));
@@ -442,6 +466,22 @@ final class RequestParserTest extends TestCase {
 		parent::assertFalse($requestParser->hasAttribute('bar'));
 	}
 	
+	public function testHasAttribute_NullValue(): void {
+		$requestParser = new RequestParser();
+		parent::assertFalse($requestParser->hasAttribute('foo'));
+		
+		$document = [
+			'data' => [
+				'attributes' => [
+					'foo' => null,
+				],
+			],
+		];
+		
+		$requestParser = new RequestParser(document: $document);
+		parent::assertTrue($requestParser->hasAttribute('foo'));
+	}
+	
 	public function testGetAttribute(): void {
 		$document = [
 			'data' => [
@@ -453,6 +493,36 @@ final class RequestParserTest extends TestCase {
 		
 		$requestParser = new RequestParser(document: $document);
 		parent::assertSame('bar', $requestParser->getAttribute('foo'));
+	}
+	
+	public function testGetAttribute_NullValue(): void {
+		$document = [
+			'data' => [
+				'attributes' => [
+					'foo' => null,
+				],
+			],
+		];
+		
+		$requestParser = new RequestParser(document: $document);
+		parent::assertNull($requestParser->getAttribute('foo'));
+	}
+	
+	public function testGetAttribute_UnknownAttribute(): void {
+		$document = [
+			'data' => [
+				'attributes' => [
+					'foo' => null,
+				],
+			],
+		];
+		
+		$requestParser = new RequestParser(document: $document);
+		
+		$this->expectException(\Exception::class);
+		$this->expectExceptionMessageIs_('attribute not set, use hasAttribute() first');
+		
+		$requestParser->getAttribute('baz');
 	}
 	
 	public function testHasRelationship(): void {
@@ -478,6 +548,22 @@ final class RequestParserTest extends TestCase {
 		parent::assertFalse($requestParser->hasRelationship('bar'));
 	}
 	
+	public function testHasRelationship_NullValue(): void {
+		$requestParser = new RequestParser();
+		parent::assertFalse($requestParser->hasRelationship('foo'));
+		
+		$document = [
+			'data' => [
+				'relationships' => [
+					'foo' => null,
+				],
+			],
+		];
+		
+		$requestParser = new RequestParser(document: $document);
+		parent::assertTrue($requestParser->hasRelationship('foo'));
+	}
+	
 	public function testGetRelationship(): void {
 		$document = [
 			'data' => [
@@ -496,6 +582,36 @@ final class RequestParserTest extends TestCase {
 		parent::assertSame(['data' => ['type' => 'bar', 'id' => '42']], $requestParser->getRelationship('foo'));
 	}
 	
+	public function testGetRelationship_NullValue(): void {
+		$document = [
+			'data' => [
+				'relationships' => [
+					'foo' => null,
+				],
+			],
+		];
+		
+		$requestParser = new RequestParser(document: $document);
+		parent::assertNull($requestParser->getRelationship('foo'));
+	}
+	
+	public function testGetRelationship_UnknownRelationship(): void {
+		$document = [
+			'data' => [
+				'relationships' => [
+					'foo' => null,
+				],
+			],
+		];
+		
+		$requestParser = new RequestParser(document: $document);
+		
+		$this->expectException(\Exception::class);
+		$this->expectExceptionMessageIs_('relationship not set, use hasRelationship() first');
+		
+		$requestParser->getRelationship('baz');
+	}
+	
 	public function testHasMeta(): void {
 		$requestParser = new RequestParser();
 		parent::assertFalse($requestParser->hasMeta('foo'));
@@ -512,6 +628,20 @@ final class RequestParserTest extends TestCase {
 		parent::assertFalse($requestParser->hasMeta('bar'));
 	}
 	
+	public function testHasMeta_NullValue(): void {
+		$requestParser = new RequestParser();
+		parent::assertFalse($requestParser->hasMeta('foo'));
+		
+		$document = [
+			'meta' => [
+				'foo' => null,
+			],
+		];
+		
+		$requestParser = new RequestParser(document: $document);
+		parent::assertTrue($requestParser->hasMeta('foo'));
+	}
+	
 	public function testGetMeta(): void {
 		$document = [
 			'meta' => [
@@ -521,6 +651,32 @@ final class RequestParserTest extends TestCase {
 		
 		$requestParser = new RequestParser(document: $document);
 		parent::assertSame('bar', $requestParser->getMeta('foo'));
+	}
+	
+	public function testGetMeta_NullValue(): void {
+		$document = [
+			'meta' => [
+				'foo' => null,
+			],
+		];
+		
+		$requestParser = new RequestParser(document: $document);
+		parent::assertNull($requestParser->getMeta('foo'));
+	}
+	
+	public function testGetMeta_UnknownMeta(): void {
+		$document = [
+			'meta' => [
+				'foo' => null,
+			],
+		];
+		
+		$requestParser = new RequestParser(document: $document);
+		
+		$this->expectException(\Exception::class);
+		$this->expectExceptionMessageIs_('meta not set, use hasMeta() first');
+		
+		$requestParser->getMeta('bar');
 	}
 	
 	public function testGetDocument(): void {

@@ -163,9 +163,11 @@ class RequestParser {
 	 * @return string[]
 	 */
 	public function getSparseFieldset(string $type): array {
-		$sparseFieldSet = $this->getQueryParameter('fields')[$type]
-			?? throw new Exception('sparse fieldset not set, use hasSparseFieldset() first');
+		if ($this->hasSparseFieldset($type) === false) {
+			throw new Exception('sparse fieldset not set, use hasSparseFieldset() first');
+		}
 		
+		$sparseFieldSet = $this->getQueryParameter('fields')[$type];
 		if ($sparseFieldSet === '') {
 			return [];
 		}
@@ -251,8 +253,11 @@ class RequestParser {
 	}
 	
 	public function getLocalId(): string {
-		return $this->document['data']['lid'] // @phpstan-ignore return.type (implementation returns mixed)
-			?? throw new Exception('local id not set, use hasLocalId() first');
+		if ($this->hasLocalId() === false) {
+			throw new Exception('local id not set, use hasLocalId() first');
+		}
+		
+		return $this->document['data']['lid']; // @phpstan-ignore return.type (implementation returns mixed)
 	}
 	
 	public function hasAttribute(string $attributeName): bool {
@@ -267,8 +272,11 @@ class RequestParser {
 	}
 	
 	public function getAttribute(string $attributeName): mixed {
-		return $this->document['data']['attributes'][$attributeName]
-			?? throw new Exception('attribute not set, use hasAttribute() first');
+		if ($this->hasAttribute($attributeName) === false) {
+			throw new Exception('attribute not set, use hasAttribute() first');
+		}
+		
+		return $this->document['data']['attributes'][$attributeName];
 	}
 	
 	public function hasRelationship(string $relationshipName): bool {
@@ -288,8 +296,11 @@ class RequestParser {
 	 * @return ?array<string, mixed>
 	 */
 	public function getRelationship(string $relationshipName): ?array {
-		return $this->document['data']['relationships'][$relationshipName] // @phpstan-ignore return.type (implementation returns mixed)
-			?? throw new Exception('relationship not set, use hasRelationship() first');
+		if ($this->hasRelationship($relationshipName) === false) {
+			throw new Exception('relationship not set, use hasRelationship() first');
+		}
+		
+		return $this->document['data']['relationships'][$relationshipName]; // @phpstan-ignore return.type (implementation returns mixed)
 	}
 	
 	public function hasMeta(string $metaKey): bool {
@@ -304,8 +315,11 @@ class RequestParser {
 	}
 	
 	public function getMeta(string $metaKey): mixed {
-		return $this->document['meta'][$metaKey]
-			?? throw new Exception('meta not set, use hasMeta() first');
+		if ($this->hasMeta($metaKey) === false) {
+			throw new Exception('meta not set, use hasMeta() first');
+		}
+		
+		return $this->document['meta'][$metaKey];
 	}
 	
 	/**
