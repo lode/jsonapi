@@ -20,7 +20,7 @@ composer require alsvanzelf/jsonapi
 ```
 
 The library supports php 8.3-8.6.
-Use the latest [v3.0.x release](/releases/tag/v3.0.2) for php 8.2, or the latest [v2.x release](/releases/tag/v2.5.0) for lower php versions.
+For php 8.2 use the latest [v3.0.x release](/releases/tag/v3.0.2), or for even lower php versions use the latest [v2.x release](/releases/tag/v2.5.0).
 
 #### Upgrading from v1 or v2
 
