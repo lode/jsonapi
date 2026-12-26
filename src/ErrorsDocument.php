@@ -32,7 +32,7 @@ class ErrorsDocument extends Document {
 	public function __construct(?ErrorObject $errorObject=null) {
 		parent::__construct();
 		
-		if ($errorObject !== null) {
+		if ($errorObject instanceof ErrorObject) {
 			$this->addErrorObject($errorObject);
 		}
 	}
@@ -42,7 +42,7 @@ class ErrorsDocument extends Document {
 	 */
 	
 	/**
-	 * @param PHPStanTypeAlias_Options_ErrorsDocument $options {@see ErrorsDocument::$errorsDocumentDefaults}
+	 * @param PHPStanTypeAlias_Options_ErrorsDocumentAndErrorObject $options {@see ErrorsDocument::$errorsDocumentDefaults}
 	 */
 	public static function fromException(\Throwable $exception, array $options=[]): static {
 		$options = [...self::$errorsDocumentDefaults, ...$options];
@@ -63,11 +63,13 @@ class ErrorsDocument extends Document {
 	public function addException(\Throwable $exception, array $options=[]): void {
 		$options = [...self::$errorsDocumentDefaults, ...$options];
 		
-		$this->addErrorObject(ErrorObject::fromException($exception, $options));
+		$optionsErrorObject = $options;
+		unset($optionsErrorObject['includeExceptionPrevious']);
+		$this->addErrorObject(ErrorObject::fromException($exception, $optionsErrorObject));
 		
 		if ($options['includeExceptionPrevious']) {
 			$exception = $exception->getPrevious();
-			while ($exception !== null) {
+			while ($exception instanceof \Throwable) {
 				$this->addException($exception, $options);
 				$exception = $exception->getPrevious();
 			}
@@ -112,6 +114,7 @@ class ErrorsDocument extends Document {
 	 * DocumentInterface
 	 */
 	
+	#[\Override]
 	public function toArray(): array {
 		$array = parent::toArray();
 		

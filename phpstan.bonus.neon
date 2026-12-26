@@ -1,5 +1,17 @@
 includes:
 	- phpstan.neon
+	- vendor/phpstan/phpstan/conf/bleedingEdge.neon
 
 parameters:
 	level: max
+
+	ignoreErrors:
+		# allow internal methods in examples
+		-
+			identifier: method.internal
+			paths:
+				- examples/*
+		
+		-
+			identifier: staticMethod.internalClass
+			path: examples/*

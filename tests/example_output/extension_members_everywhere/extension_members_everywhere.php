@@ -16,9 +16,11 @@ use alsvanzelf\jsonapi\objects\RelationshipsObject;
 use alsvanzelf\jsonapi\objects\ResourceIdentifierObject;
 use alsvanzelf\jsonapi\objects\ResourceObject;
 use alsvanzelf\jsonapiTests\example_output\ExampleEverywhereExtension;
+use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 
-class extension_members_everywhere {
-	public static function createJsonapiDocument(): ResourceDocument {
+class extension_members_everywhere implements ExampleOutputInterface {
+	#[\Override]
+	public function createJsonapiDocument(): ResourceDocument {
 		$extension = new ExampleEverywhereExtension();
 		
 		$document = new ResourceDocument('user', 42);

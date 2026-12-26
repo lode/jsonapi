@@ -89,6 +89,7 @@ class LinksObject extends AbstractObject {
 	 * ObjectInterface
 	 */
 	
+	#[\Override]
 	public function isEmpty(): bool {
 		if ($this->links !== []) {
 			return false;
@@ -103,6 +104,7 @@ class LinksObject extends AbstractObject {
 		return true;
 	}
 	
+	#[\Override]
 	public function toArray(): array {
 		$array = [];
 		

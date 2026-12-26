@@ -6,9 +6,11 @@ namespace alsvanzelf\jsonapiTests\example_output\collection_canonical;
 
 use alsvanzelf\jsonapi\CollectionDocument;
 use alsvanzelf\jsonapi\objects\ResourceObject;
+use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 
-class collection_canonical {
-	public static function createJsonapiDocument(): CollectionDocument {
+class collection_canonical implements ExampleOutputInterface {
+	#[\Override]
+	public function createJsonapiDocument(): CollectionDocument {
 		$articleRecords = [
 			1 => [
 				'title'    => 'JSON:API paints my bikeshed!',

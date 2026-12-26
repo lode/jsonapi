@@ -58,6 +58,7 @@ abstract class DataDocument extends Document {
 	 * DocumentInterface
 	 */
 	
+	#[\Override]
 	public function toArray(): array {
 		$array = parent::toArray();
 		

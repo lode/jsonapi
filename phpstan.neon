@@ -1,18 +1,18 @@
-includes:
-	- vendor/phpstan/phpstan/conf/bleedingEdge.neon
-
 parameters:
 	# slowly increase
-	level: 9
+	level: 10
 	paths:
 		- src/
 		- tests/
 		- examples/
 	
+	phpVersion:
+		min: 80300
+		max: 80600
+	
 	typeAliases:
 		PHPStanTypeAlias_Options_CollectionDocument: 'array{includeContainedResources?: bool}'
 		PHPStanTypeAlias_Options_Document: 'array{encodeOptions?: int, prettyPrint?: bool, contentType?: \alsvanzelf\jsonapi\enums\ContentTypeEnum, array?: ?PHPStanTypeAlias_DocumentArray, json?: ?string, jsonpCallback?: ?string}'
-		PHPStanTypeAlias_Options_ErrorsDocument: 'array{includeExceptionTrace?: bool, includeExceptionPrevious?: bool}'
 		PHPStanTypeAlias_Options_ResourceDocument: 'array{includeContainedResources?: bool}'
 		PHPStanTypeAlias_Options_ResourceDocumentAndValidator: 'array{includeContainedResources?: bool, enforceTypeFieldNamespace?: bool}'
 		PHPStanTypeAlias_Options_Validator: 'array{enforceTypeFieldNamespace?: bool}'
@@ -31,12 +31,21 @@ parameters:
 		PHPStanTypeAlias_DefaultOptions_ErrorsDocumentAndErrorObject: 'array{includeExceptionTrace: bool, includeExceptionPrevious: bool, stripExceptionBasePath: ?string}'
 		
 		PHPStanTypeAlias_DocumentArray: 'array<string, mixed>'
-		PHPStanTypeAlias_QueryParameters: 'array{fields?: array<array-key, string>, filter?: string|array<array-key, string>, include?: string, page?: array<array-key, string>, sort?: string}'
+		PHPStanTypeAlias_QueryParameters: 'array{fields?: array<array-key, string>, filter?: string|array<array-key, string>, include?: string, page?: array<array-key, string>, sort?: string, ...<string, string|array<array-key, string>>}'
 	
+	checkBenevolentUnionTypes: true
+	checkMissingCallableSignature: true
+	checkMissingOverrideConstantAttribute: true
+	checkMissingOverrideMethodAttribute: true
+	checkMissingOverridePropertyAttribute: true
+	checkTooWideParameterOutInProtectedAndPublicMethods: true
+	checkTooWideReturnTypesInProtectedAndPublicMethods: true
+	checkTooWideThrowTypesInProtectedAndPublicMethods: true
+	reportAlwaysTrueInLastCondition: true
+	reportAnyTypeWideningInVarTag: true
+	reportIgnoresWithoutComments: true
+	reportPossiblyNonexistentConstantArrayOffset: true
 	treatPhpDocTypesAsCertain: true
-	
-	# @todo re-enable after we improved upon sealed/unsealed arrays
-	reportUnsafeArrayStringKeyCasting: false
 	
 	strictRules:
 		allRules: true
@@ -109,14 +118,3 @@ parameters:
 			paths:
 				- src/helpers/RequestParser.php
 				- tests/*
-
-		# allow internal methods in examples and tests
-		-
-			identifier: method.internal
-			paths:
-				- examples/*
-				- tests/*
-		
-		-
-			identifier: staticMethod.internalClass
-			path: examples/*

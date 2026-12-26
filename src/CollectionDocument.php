@@ -59,6 +59,7 @@ class CollectionDocument extends DataDocument implements PaginableInterface, Res
 		}
 	}
 	
+	#[\Override]
 	public function setPaginationLinks(
 		?string $previousHref=null,
 		?string $nextHref=null,
@@ -112,6 +113,7 @@ class CollectionDocument extends DataDocument implements PaginableInterface, Res
 	 * DocumentInterface
 	 */
 	
+	#[\Override]
 	public function toArray(): array {
 		$array = parent::toArray();
 		
@@ -127,6 +129,7 @@ class CollectionDocument extends DataDocument implements PaginableInterface, Res
 	 * ResourceContainerInterface
 	 */
 	
+	#[\Override]
 	public function getContainedResources(): array {
 		return $this->resources;
 	}

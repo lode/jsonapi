@@ -58,6 +58,7 @@ class MetaObject extends AbstractObject {
 	 * ObjectInterface
 	 */
 	
+	#[\Override]
 	public function isEmpty(): bool {
 		if ($this->meta !== []) {
 			return false;
@@ -72,6 +73,7 @@ class MetaObject extends AbstractObject {
 		return true;
 	}
 	
+	#[\Override]
 	public function toArray(): array {
 		$array = [];
 		

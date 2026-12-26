@@ -2,8 +2,6 @@ name: test
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-    paths:
-      - "**.php"
 
 permissions:
   contents: read
@@ -12,19 +10,26 @@ jobs:
   test:
     runs-on: ubuntu-latest
     if: github.event.pull_request.draft == false
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ['8.3', '8.4', '8.5', '8.6']
+        dependency-versions: ['lowest', 'highest']
+    name: Test (php ${{ matrix.php-version }}, composer ${{ matrix.dependency-versions }})
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # 7.0.1
 
       - name: Setup PHP
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
-          php-version: '8.3'
+          php-version: ${{ matrix.php-version }}
           tools: composer
 
       - name: Setup Composer
         uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
         with:
           composer-options: "--no-scripts"
+          dependency-versions: ${{ matrix.dependency-versions }}
 
       - name: Run phpunit
         run: ./vendor/bin/phpunit

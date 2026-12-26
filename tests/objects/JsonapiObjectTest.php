@@ -12,7 +12,7 @@ use PHPUnit\Framework\TestCase;
 
 final class JsonapiObjectTest extends TestCase {
 	public function testAddMeta_HappyPath(): void {
-		$jsonapiObject = new JsonapiObject($version=null);
+		$jsonapiObject = new JsonapiObject(version: null);
 		
 		parent::assertTrue($jsonapiObject->isEmpty());
 		
@@ -28,7 +28,7 @@ final class JsonapiObjectTest extends TestCase {
 	}
 	
 	public function testIsEmpty_WithAtMembers(): void {
-		$jsonapiObject = new JsonapiObject($version=null);
+		$jsonapiObject = new JsonapiObject(version: null);
 		
 		parent::assertTrue($jsonapiObject->isEmpty());
 		
@@ -39,7 +39,7 @@ final class JsonapiObjectTest extends TestCase {
 	
 	#[Group('Extensions')]
 	public function testIsEmpty_WithExtensionLink(): void {
-		$jsonapiObject = new JsonapiObject($version=null);
+		$jsonapiObject = new JsonapiObject(version: null);
 		
 		parent::assertTrue($jsonapiObject->isEmpty());
 		
@@ -50,7 +50,7 @@ final class JsonapiObjectTest extends TestCase {
 	
 	#[Group('Profiles')]
 	public function testIsEmpty_WithProfileLink(): void {
-		$jsonapiObject = new JsonapiObject($version=null);
+		$jsonapiObject = new JsonapiObject(version: null);
 		
 		parent::assertTrue($jsonapiObject->isEmpty());
 		
@@ -61,7 +61,7 @@ final class JsonapiObjectTest extends TestCase {
 	
 	#[Group('Extensions')]
 	public function testIsEmpty_WithExtensionMembers(): void {
-		$jsonapiObject = new JsonapiObject($version=null);
+		$jsonapiObject = new JsonapiObject(version: null);
 		
 		parent::assertTrue($jsonapiObject->isEmpty());
 		

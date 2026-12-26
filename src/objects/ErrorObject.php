@@ -25,7 +25,10 @@ class ErrorObject extends AbstractObject implements HasLinksInterface, HasMetaIn
 	protected string $code;
 	protected string $title;
 	protected string $detail;
-	/** @var array{pointer?: string, parameter?: string, header?: string} */
+	/**
+	 * @var array{pointer?: string, parameter?: string, header?: string, ...<string, string>}
+	 * allowing custom keys to allow @-members
+	 */
 	protected array $source = [];
 	protected MetaObject $meta;
 	/** @var PHPStanTypeAlias_DefaultOptions_ErrorObject */
@@ -113,7 +116,7 @@ class ErrorObject extends AbstractObject implements HasLinksInterface, HasMetaIn
 		$errorObject->setMetaObject($metaObject);
 		
 		if (Validator::checkHttpStatusCode($exception->getCode())) {
-			$errorObject->setHttpStatusCode($exception->getCode());
+			$errorObject->setHttpStatusCode((int) $exception->getCode());
 		}
 		
 		return $errorObject;
@@ -188,6 +191,7 @@ class ErrorObject extends AbstractObject implements HasLinksInterface, HasMetaIn
 		$this->addSource('header', $headerName);
 	}
 	
+	#[\Override]
 	public function addMeta(string $key, mixed $value): void {
 		if (isset($this->meta) === false) {
 			$this->setMetaObject(new MetaObject());
@@ -250,6 +254,7 @@ class ErrorObject extends AbstractObject implements HasLinksInterface, HasMetaIn
 	 * ObjectInterface
 	 */
 	
+	#[\Override]
 	public function isEmpty(): bool {
 		if (isset($this->id)) {
 			return false;
@@ -285,6 +290,7 @@ class ErrorObject extends AbstractObject implements HasLinksInterface, HasMetaIn
 		return true;
 	}
 	
+	#[\Override]
 	public function toArray(): array {
 		$array = [];
 		

@@ -39,6 +39,7 @@ class AtomicOperationsDocument extends Document {
 	 * DocumentInterface
 	 */
 	
+	#[\Override]
 	public function toArray(): array {
 		$results = [];
 		foreach ($this->results as $result) {

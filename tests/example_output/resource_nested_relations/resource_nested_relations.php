@@ -6,10 +6,12 @@ namespace alsvanzelf\jsonapiTests\example_output\resource_nested_relations;
 
 use alsvanzelf\jsonapi\ResourceDocument;
 use alsvanzelf\jsonapi\objects\ResourceObject;
+use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 use alsvanzelf\jsonapiTests\example_output\ExampleUser;
 
-class resource_nested_relations {
-	public static function createJsonapiDocument(): ResourceDocument {
+class resource_nested_relations implements ExampleOutputInterface {
+	#[\Override]
+	public function createJsonapiDocument(): ResourceDocument {
 		$user42        = new ExampleUser(42);
 		$user42->name  = 'Zaphod Beeblebrox';
 		$user42->heads = 2;

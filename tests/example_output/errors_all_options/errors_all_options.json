@@ -64,7 +64,7 @@
 				"message": "please don't throw things",
 				"code": 500,
 				"file": "/errors_all_options.php",
-				"line": 33
+				"line": 35
 			}
 		},
 		{
@@ -74,7 +74,7 @@
 				"message": "something went wrong!",
 				"code": 0,
 				"file": "/errors_all_options.php",
-				"line": 32
+				"line": 34
 			}
 		},
 		{

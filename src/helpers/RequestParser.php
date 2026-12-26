@@ -6,6 +6,7 @@ namespace alsvanzelf\jsonapi\helpers;
 
 use alsvanzelf\jsonapi\enums\ContentTypeEnum;
 use alsvanzelf\jsonapi\enums\SortOrderEnum;
+use alsvanzelf\jsonapi\exceptions\Exception;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
@@ -162,11 +163,16 @@ class RequestParser {
 	 * @return string[]
 	 */
 	public function getSparseFieldset(string $type): array {
-		if ($this->getQueryParameter('fields')[$type] === '') {
+		if ($this->hasSparseFieldset($type) === false) {
+			throw new Exception('sparse fieldset not set, use hasSparseFieldset() first');
+		}
+		
+		$sparseFieldSet = $this->getQueryParameter('fields')[$type];
+		if ($sparseFieldSet === '') {
 			return [];
 		}
 		
-		return explode(',', $this->getQueryParameter('fields')[$type]);
+		return explode(',', $sparseFieldSet);
 	}
 	
 	public function hasSortFields(): bool {
@@ -247,6 +253,10 @@ class RequestParser {
 	}
 	
 	public function getLocalId(): string {
+		if ($this->hasLocalId() === false) {
+			throw new Exception('local id not set, use hasLocalId() first');
+		}
+		
 		return $this->document['data']['lid']; // @phpstan-ignore return.type (implementation returns mixed)
 	}
 	
@@ -262,6 +272,10 @@ class RequestParser {
 	}
 	
 	public function getAttribute(string $attributeName): mixed {
+		if ($this->hasAttribute($attributeName) === false) {
+			throw new Exception('attribute not set, use hasAttribute() first');
+		}
+		
 		return $this->document['data']['attributes'][$attributeName];
 	}
 	
@@ -282,6 +296,10 @@ class RequestParser {
 	 * @return ?array<string, mixed>
 	 */
 	public function getRelationship(string $relationshipName): ?array {
+		if ($this->hasRelationship($relationshipName) === false) {
+			throw new Exception('relationship not set, use hasRelationship() first');
+		}
+		
 		return $this->document['data']['relationships'][$relationshipName]; // @phpstan-ignore return.type (implementation returns mixed)
 	}
 	
@@ -297,6 +315,10 @@ class RequestParser {
 	}
 	
 	public function getMeta(string $metaKey): mixed {
+		if ($this->hasMeta($metaKey) === false) {
+			throw new Exception('meta not set, use hasMeta() first');
+		}
+		
 		return $this->document['meta'][$metaKey];
 	}
 	

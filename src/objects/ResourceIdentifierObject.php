@@ -51,6 +51,7 @@ class ResourceIdentifierObject extends AbstractObject implements HasMetaInterfac
 	 * human api
 	 */
 	
+	#[\Override]
 	public function addMeta(string $key, mixed $value): void {
 		if (isset($this->meta) === false) {
 			$this->setMetaObject(new MetaObject());
@@ -171,6 +172,7 @@ class ResourceIdentifierObject extends AbstractObject implements HasMetaInterfac
 	 * ObjectInterface
 	 */
 	
+	#[\Override]
 	public function isEmpty(): bool {
 		if (isset($this->type)) {
 			return false;
@@ -191,6 +193,7 @@ class ResourceIdentifierObject extends AbstractObject implements HasMetaInterfac
 		return true;
 	}
 	
+	#[\Override]
 	public function toArray(): array {
 		$array = [];
 		
@@ -222,6 +225,7 @@ class ResourceIdentifierObject extends AbstractObject implements HasMetaInterfac
 	 * ResourceInterface
 	 */
 	
+	#[\Override]
 	public function getResource(bool $identifierOnly=false): ResourceIdentifierObject {
 		return $this;
 	}

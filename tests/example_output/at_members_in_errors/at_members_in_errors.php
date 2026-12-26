@@ -10,9 +10,11 @@ use alsvanzelf\jsonapi\objects\JsonapiObject;
 use alsvanzelf\jsonapi\objects\LinkObject;
 use alsvanzelf\jsonapi\objects\LinksObject;
 use alsvanzelf\jsonapi\objects\MetaObject;
+use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 
-class at_members_in_errors {
-	public static function createJsonapiDocument(): ErrorsDocument {
+class at_members_in_errors implements ExampleOutputInterface {
+	#[\Override]
+	public function createJsonapiDocument(): ErrorsDocument {
 		/**
 		 * root
 		 */

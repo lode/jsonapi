@@ -10,10 +10,12 @@ use alsvanzelf\jsonapi\interfaces\HasExtensionMembersInterface;
 use alsvanzelf\jsonapi\interfaces\ResourceInterface;
 
 class ExampleVersionExtension implements ExtensionInterface {
+	#[\Override]
 	public function getOfficialLink(): string {
 		return 'https://jsonapi.org/format/1.1/#extension-rules';
 	}
 	
+	#[\Override]
 	public function getNamespace(): string {
 		return 'version';
 	}

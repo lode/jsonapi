@@ -17,7 +17,7 @@ $CONSOLE_PREFIX ./vendor/bin/rector process || true
 echo -e '\n'
 
 echo "${T_INFO}Fixing coding standards (phpcs)${T_RESET}"
-$CONSOLE_PREFIX ./vendor/bin/phpcbf || true
+$CONSOLE_PREFIX ./vendor/bin/phpcbf --runtime-set ignore_non_auto_fixable_on_exit 1 || true
 echo -e '\n'
 
 echo "${T_INFO}Fixing static analysis (phpstan)${T_RESET}"

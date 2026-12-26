@@ -12,10 +12,12 @@ use alsvanzelf\jsonapi\objects\MetaObject;
 use alsvanzelf\jsonapi\objects\RelationshipObject;
 use alsvanzelf\jsonapi\objects\RelationshipsObject;
 use alsvanzelf\jsonapi\objects\ResourceObject;
+use alsvanzelf\jsonapiTests\example_output\ExampleOutputInterface;
 use alsvanzelf\jsonapiTests\example_output\ExampleUser;
 
-class resource_spec_api {
-	public static function createJsonapiDocument(): ResourceDocument {
+class resource_spec_api implements ExampleOutputInterface {
+	#[\Override]
+	public function createJsonapiDocument(): ResourceDocument {
 		$user1        = new ExampleUser(1);
 		$user1->name  = 'Ford Prefect';
 		$user1->heads = 1;
