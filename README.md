@@ -19,7 +19,8 @@ The library's code uses strict typing and is checked against a high standard in 
 composer require alsvanzelf/jsonapi
 ```
 
-The library supports php 8.3-8.6. Use the latest [v2.x release](/releases/tag/v2.5.0) for lower php versions.
+The library supports php 8.3-8.6.
+Use the latest [v3.0.x release](/releases/tag/v3.0.2) for php 8.2, or the latest [v2.x release](/releases/tag/v2.5.0) for lower php versions.
 
 #### Upgrading from v1 or v2
 
